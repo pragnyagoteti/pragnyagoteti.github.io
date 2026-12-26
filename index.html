@@ -7,21 +7,21 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
     rel="stylesheet"
   />
   <style>
     /* ---------- Color Palettes ---------- */
     :root,
     [data-theme="linen"] {
-      --bg: #f8f7f4;
-      --surface: #ffffff;
-      --text: #1c1c1b;
-      --muted: #5c5b57;
-      --border: #e4e1d8;
-      --accent: #2f4f46;
-      --glow: rgba(47, 79, 70, 0.28);
-      --pill-bg: #eceae3;
+      --bg: #fcfaf2;
+      --surface: rgba(255, 253, 246, 0.86);
+      --text: #1c2233;
+      --muted: #4b556b;
+      --border: #d7d2c2;
+      --accent: #274c77;
+      --glow: rgba(39, 76, 119, 0.28);
+      --pill-bg: #efeade;
     }
 
     [data-theme="sunset"] {
@@ -76,6 +76,62 @@
       line-height: 1.65;
       transition: background-color 0.35s ease, color 0.35s ease;
       -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    /* ---------- Linen: Notebook Paper + Handwriting ---------- */
+    [data-theme="linen"] body {
+      font-family: "Caveat", cursive;
+      font-size: 1.38rem;
+      line-height: 1.5;
+      background-image:
+        linear-gradient(to right, transparent 64px, rgba(214, 104, 104, 0.38) 64px, rgba(214, 104, 104, 0.38) 65.5px, transparent 65.5px),
+        repeating-linear-gradient(
+          to bottom,
+          transparent 0px,
+          transparent 31px,
+          rgba(124, 152, 189, 0.24) 31px,
+          rgba(124, 152, 189, 0.24) 32px
+        );
+      background-attachment: local;
+    }
+
+    [data-theme="linen"] .brand,
+    [data-theme="linen"] .nav-link,
+    [data-theme="linen"] .theme-btn,
+    [data-theme="linen"] .btn,
+    [data-theme="linen"] .card-meta,
+    [data-theme="linen"] .tag,
+    [data-theme="linen"] footer,
+    [data-theme="linen"] .log-list code {
+      font-family: "Caveat", cursive;
+      font-size: 1.15rem;
+    }
+
+    [data-theme="linen"] h1 {
+      font-family: "Caveat", cursive;
+      font-weight: 700;
+      font-size: clamp(3.4rem, 8vw, 5.1rem);
+      letter-spacing: 0;
+    }
+
+    [data-theme="linen"] .section-heading {
+      font-family: "Caveat", cursive;
+      font-weight: 600;
+      font-size: 2.35rem;
+    }
+
+    [data-theme="linen"] .subtitle {
+      font-size: 1.55rem;
+    }
+
+    [data-theme="linen"] .card-title {
+      font-size: 1.55rem;
+      font-weight: 600;
+    }
+
+    [data-theme="linen"] .card-desc {
+      font-size: 1.28rem;
     }
 
     .container {
@@ -111,18 +167,20 @@
       }
     }
 
-    /* ---------- Satisfying Word Hover ---------- */
-    .hw {
+    /* ---------- Universal Word Glow ---------- */
+    .hw,
+    .word-glow {
       display: inline-block;
-      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
-        color 0.2s ease,
-        text-shadow 0.25s ease;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+        color 0.18s ease,
+        text-shadow 0.22s ease;
       cursor: default;
       will-change: transform;
     }
 
-    .hw:hover {
-      transform: scale(1.055) translateY(-1px);
+    .hw:hover,
+    .word-glow:hover {
+      transform: scale(1.06) translateY(-1px);
       color: var(--accent);
       text-shadow: 0 0 14px var(--glow);
     }
@@ -432,6 +490,19 @@
       color: var(--muted);
       transition: border-color 0.35s ease;
     }
+
+    @media (max-width: 640px) {
+      [data-theme="linen"] body {
+        background-image:
+          repeating-linear-gradient(
+            to bottom,
+            transparent 0px,
+            transparent 31px,
+            rgba(124, 152, 189, 0.22) 31px,
+            rgba(124, 152, 189, 0.22) 32px
+          );
+      }
+    }
   </style>
 </head>
 <body>
@@ -448,7 +519,7 @@
 
       <div class="theme-switcher" role="group" aria-label="Color scheme switcher">
         <button class="theme-btn active" data-set-theme="linen" type="button">
-          <span class="swatch" style="background:#f8f7f4; border:1px solid #c9c5ba;"></span>Linen
+          <span class="swatch" style="background:#fcfaf2; border:1px solid #c9c5ba;"></span>Linen
         </button>
         <button class="theme-btn" data-set-theme="sunset" type="button">
           <span class="swatch" style="background:#b85c38;"></span>Sunset
@@ -466,30 +537,25 @@
       <!-- OVERVIEW PAGE -->
       <div id="view-overview" class="page-view active">
         <section class="hero fade-item">
-          <h1>
-            <span class="hw">Pragnya</span> <span class="hw">Goteti</span>
-          </h1>
+          <h1>Pragnya Goteti</h1>
 
           <p class="subtitle">
-            First-year student studying <span class="hw">computer science</span> and
-            <span class="hw">math</span> at <span class="hw">Cornell University</span>.
+            First-year student studying computer science and math at Cornell University.
           </p>
 
           <div class="links">
-            <a href="mailto:you@example.com" class="btn primary">Email</a>
+            <a href="mailto:pragnya.goteti@gmail.com" class="btn primary">Email</a>
             <a href="https://github.com/pragnyagoteti" class="btn" target="_blank" rel="noopener">GitHub</a>
-            <a href="#" class="btn" target="_blank" rel="noopener">LinkedIn</a>
-            <a href="#" class="btn" target="_blank" rel="noopener">Resume</a>
+            <a href="https://www.linkedin.com/in/pragnyagoteti/" class="btn" target="_blank" rel="noopener">LinkedIn</a>
           </div>
         </section>
 
         <section class="fade-item">
-          <h2 class="section-heading"><span class="hw">About</span></h2>
+          <h2 class="section-heading">About</h2>
           <div class="bio-text">
             <p>
               I'm a first-year student studying computer science and math at Cornell University,
-              drawn to work at the intersection of <span class="hw">systems</span> and
-              <span class="hw">applied ML</span>.
+              drawn to work at the intersection of systems and applied ML.
             </p>
             <p></p>
           </div>
@@ -499,11 +565,11 @@
       <!-- WORK PAGE -->
       <div id="view-work" class="page-view">
         <section>
-          <h2 class="section-heading fade-item"><span class="hw">Selected Work</span></h2>
+          <h2 class="section-heading fade-item">Selected Work</h2>
           <div class="grid">
             <article class="card fade-item">
               <div class="card-top">
-                <div class="card-title"><span class="hw">Project or Research Title</span></div>
+                <div class="card-title">Project or Research Title</div>
                 <div class="card-meta">2026</div>
               </div>
               <p class="card-desc">
@@ -519,7 +585,7 @@
 
             <article class="card fade-item">
               <div class="card-top">
-                <div class="card-title"><span class="hw">Club Leadership / Initiative</span></div>
+                <div class="card-title">Club Leadership / Initiative</div>
                 <div class="card-meta">2025 – Present</div>
               </div>
               <p class="card-desc">
@@ -533,7 +599,7 @@
 
             <article class="card fade-item">
               <div class="card-top">
-                <div class="card-title"><span class="hw">Applied ML Experiment</span></div>
+                <div class="card-title">Applied ML Experiment</div>
                 <div class="card-meta">2026</div>
               </div>
               <p class="card-desc">
@@ -551,7 +617,7 @@
       <!-- NOTES PAGE -->
       <div id="view-notes" class="page-view">
         <section class="fade-item">
-          <h2 class="section-heading"><span class="hw">Footnotes</span></h2>
+          <h2 class="section-heading">Footnotes</h2>
           <ul class="log-list">
             <li><code>v1.0</code> Still working on reading the documentation before debugging.</li>
             <li><code>note</code> Peer reviews available upon request (my mom rates me 5/5 stars).</li>
@@ -563,11 +629,46 @@
 
     <footer>
       <span>© 2026 Pragnya Goteti</span>
-      <span class="hw">Built without excessive frameworks</span>
     </footer>
   </div>
 
   <script>
+    // Wrap every word in main & footer so all text glows on hover
+    function wrapWordsIn(rootEl) {
+      const skipTags = new Set(["SCRIPT", "STYLE", "A", "BUTTON", "CODE"]);
+      const walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT);
+      const textNodes = [];
+
+      let node;
+      while ((node = walker.nextNode())) {
+        if (!node.nodeValue || !node.nodeValue.trim()) continue;
+        const parent = node.parentElement;
+        if (!parent || skipTags.has(parent.tagName)) continue;
+        if (parent.closest("a, button, .theme-switcher")) continue;
+        textNodes.push(node);
+      }
+
+      textNodes.forEach((textNode) => {
+        const parts = textNode.nodeValue.split(/(\s+)/);
+        const frag = document.createDocumentFragment();
+        parts.forEach((part) => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) {
+            frag.appendChild(document.createTextNode(part));
+          } else {
+            const span = document.createElement("span");
+            span.className = "word-glow";
+            span.textContent = part;
+            frag.appendChild(span);
+          }
+        });
+        textNode.parentNode.replaceChild(frag, textNode);
+      });
+    }
+
+    wrapWordsIn(document.querySelector("main"));
+    wrapWordsIn(document.querySelector("footer"));
+
     // Theme switcher
     const root = document.documentElement;
     const themeButtons = document.querySelectorAll(".theme-btn");
