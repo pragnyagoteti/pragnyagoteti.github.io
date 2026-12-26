@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="linen">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pragnya Goteti</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    /* ---------- Color Palettes ---------- */
+    :root,
+    [data-theme="linen"] {
+      --bg: #f8f7f4;
+      --surface: #ffffff;
+      --text: #1c1c1b;
+      --muted: #5c5b57;
+      --border: #e4e1d8;
+      --accent: #2f4f46;
+      --glow: rgba(47, 79, 70, 0.28);
+      --pill-bg: #eceae3;
+    }
+
+    [data-theme="sunset"] {
+      --bg: #f6ede4;
+      --surface: #fdf9f4;
+      --text: #2a1d17;
+      --muted: #6e5549;
+      --border: #e2d1c1;
+      --accent: #b85c38;
+      --glow: rgba(184, 92, 56, 0.34);
+      --pill-bg: #eadbcc;
+    }
+
+    [data-theme="ink"] {
+      --bg: #131518;
+      --surface: #1b1e23;
+      --text: #eaecef;
+      --muted: #98a0ad;
+      --border: #2a2f37;
+      --accent: #7da9f7;
+      --glow: rgba(125, 169, 247, 0.42);
+      --pill-bg: #22262d;
+    }
+
+    [data-theme="matcha"] {
+      --bg: #eef2ee;
+      --surface: #f8faf8;
+      --text: #1b241d;
+      --muted: #526255;
+      --border: #d2dcd3;
+      --accent: #3d6b4c;
+      --glow: rgba(61, 107, 76, 0.32);
+      --pill-bg: #dfe7e0;
+    }
+
+    /* ---------- Base ---------- */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      transition: background-color 0.35s ease, color 0.35s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 5rem;
+    }
+
+    /* ---------- Satisfying Word Hover ---------- */
+    .hw {
+      display: inline-block;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+        color 0.2s ease,
+        text-shadow 0.25s ease;
+      cursor: default;
+      will-change: transform;
+    }
+
+    .hw:hover {
+      transform: scale(1.055) translateY(-1px);
+      color: var(--accent);
+      text-shadow: 0 0 14px var(--glow);
+    }
+
+    a.hw {
+      cursor: pointer;
+    }
+
+    /* ---------- Top Bar & Theme Switcher ---------- */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 4.5rem;
+    }
+
+    .brand {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .theme-switcher {
+      display: inline-flex;
+      background: var(--pill-bg);
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      gap: 2px;
+      transition: background-color 0.35s ease, border-color 0.35s ease;
+    }
+
+    .theme-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      padding: 0.32rem 0.72rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .theme-btn:hover {
+      color: var(--text);
+    }
+
+    .theme-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+
+    .swatch {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      margin-bottom: 4rem;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      margin-bottom: 1.5rem;
+      transition: background-color 0.35s ease, border-color 0.35s ease;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--glow);
+    }
+
+    h1 {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: clamp(2.8rem, 7vw, 4.2rem);
+      font-weight: 400;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.25rem;
+    }
+
+    .subtitle {
+      font-size: 1.12rem;
+      color: var(--muted);
+      max-width: 58ch;
+      margin-bottom: 1.8rem;
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0.52rem 1rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.2s ease,
+        box-shadow 0.25s ease,
+        background-color 0.35s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      box-shadow: 0 6px 18px var(--glow);
+    }
+
+    .btn.primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    /* ---------- Sections ---------- */
+    section {
+      margin-bottom: 3.75rem;
+    }
+
+    .section-label {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 1.1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+      transition: border-color 0.35s ease;
+    }
+
+    .abstract-text {
+      color: var(--text);
+      max-width: 65ch;
+    }
+
+    .abstract-text p + p {
+      margin-top: 0.9rem;
+    }
+
+    /* ---------- Project / Experience Cards ---------- */
+    .grid {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem 1.4rem;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        background-color 0.35s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      box-shadow: 0 10px 26px var(--glow);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .card-title {
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .card-meta {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .card-desc {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 0.65rem;
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .tag {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.7rem;
+      color: var(--muted);
+      background: var(--pill-bg);
+      padding: 0.18rem 0.55rem;
+      border-radius: 6px;
+      transition: background-color 0.35s ease;
+    }
+
+    /* ---------- Known Limitations (Subtle Humor) ---------- */
+    .log-list {
+      list-style: none;
+      display: grid;
+      gap: 0.55rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .log-list code {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      color: var(--accent);
+      margin-right: 0.5rem;
+    }
+
+    /* ---------- Footer ---------- */
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+      transition: border-color 0.35s ease;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a href="#" class="brand hw">pragnyagoteti.github.io</a>
+
+      <div class="theme-switcher" role="group" aria-label="Color scheme switcher">
+        <button class="theme-btn active" data-set-theme="linen" type="button">
+          <span class="swatch" style="background:#f8f7f4; border:1px solid #c9c5ba;"></span>Linen
+        </button>
+        <button class="theme-btn" data-set-theme="sunset" type="button">
+          <span class="swatch" style="background:#b85c38;"></span>Sunset
+        </button>
+        <button class="theme-btn" data-set-theme="ink" type="button">
+          <span class="swatch" style="background:#1b1e23; border:1px solid #7da9f7;"></span>Ink
+        </button>
+        <button class="theme-btn" data-set-theme="matcha" type="button">
+          <span class="swatch" style="background:#3d6b4c;"></span>Matcha
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section class="hero">
+        <div class="status-badge">
+          <span class="status-dot"></span>
+          <span>Status: building, learning, occasionally over-optimizing</span>
+        </div>
+
+        <h1>
+          <span class="hw">Pragnya</span> <span class="hw">Goteti</span>
+        </h1>
+
+        <p class="subtitle">
+          Student, <span class="hw">builder</span>, and <span class="hw">researcher</span> interested in
+          [your field / focus area]. Currently looking for opportunities where I can turn
+          ambiguous problems into things that <span class="hw">actually work</span>.
+        </p>
+
+        <div class="links">
+          <a href="mailto:you@example.com" class="btn primary">Email</a>
+          <a href="https://github.com/pragnyagoteti" class="btn" target="_blank" rel="noopener">GitHub</a>
+          <a href="#" class="btn" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="#" class="btn" target="_blank" rel="noopener">Resume</a>
+        </div>
+      </section>
+
+      <!-- ABSTRACT / ABOUT -->
+      <section>
+        <div class="section-label">01 / Abstract</div>
+        <div class="abstract-text">
+          <p>
+            I'm a [Year] studying <span class="hw">[Your Major]</span> at [Your School]. I like
+            projects that sit at the intersection of <span class="hw">[Topic A]</span> and
+            <span class="hw">[Topic B]</span>, and I care deeply about clarity—both in code and in
+            how ideas are communicated.
+          </p>
+          <p>
+            Outside of classes and deadlines, you'll usually find me working on club initiatives,
+            reading something slightly too niche, or insisting that renaming one variable will fix
+            the entire project.
+          </p>
+        </div>
+      </section>
+
+      <!-- EXPERIENCE / RESEARCH / PROJECTS -->
+      <section>
+        <div class="section-label">02 / Selected Work</div>
+        <div class="grid">
+          <article class="card">
+            <div class="card-top">
+              <div class="card-title"><span class="hw">Project or Research Title</span></div>
+              <div class="card-meta">2026</div>
+            </div>
+            <p class="card-desc">
+              One-sentence summary of what you built or studied, the method you used, and the
+              concrete result or takeaway.
+            </p>
+            <div class="card-tags">
+              <span class="tag">Python</span>
+              <span class="tag">Research</span>
+              <span class="tag">GitHub</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <div class="card-title"><span class="hw">Club Leadership / Initiative</span></div>
+              <div class="card-meta">2025 – Present</div>
+            </div>
+            <p class="card-desc">
+              Briefly describe your role, who you collaborated with, and one measurable impact
+              (members, events, or deliverables shipped).
+            </p>
+            <div class="card-tags">
+              <span class="tag">Leadership</span>
+              <span class="tag">Operations</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <div class="card-title"><span class="hw">Another Project You're Proud Of</span></div>
+              <div class="card-meta">2025</div>
+            </div>
+            <p class="card-desc">
+              Short description of the problem, your approach, and why it matters. Keep it scannable
+              so a recruiter gets the point in 5 seconds.
+            </p>
+            <div class="card-tags">
+              <span class="tag">Web</span>
+              <span class="tag">Design</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SUBTLE HUMOR / FOOTNOTES -->
+      <section>
+        <div class="section-label">03 / Known Limitations</div>
+        <ul class="log-list">
+          <li><code>v1.0</code> Still working on reading the documentation before debugging.</li>
+          <li><code>note</code> Peer reviews available upon request (my mom rates me 5/5 stars).</li>
+          <li><code>todo</code> Replace placeholder text once I stop tweaking the color palettes.</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      <span>© 2026 Pragnya Goteti</span>
+      <span class="hw">Built without excessive frameworks</span>
+    </footer>
+  </div>
+
+  <script>
+    const root = document.documentElement;
+    const buttons = document.querySelectorAll(".theme-btn");
+
+    function setTheme(theme) {
+      root.setAttribute("data-theme", theme);
+      localStorage.setItem("pg-theme", theme);
+      buttons.forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.setTheme === theme);
+      });
+    }
+
+    const saved = localStorage.getItem("pg-theme");
+    if (saved && ["linen", "sunset", "ink", "matcha"].includes(saved)) {
+      setTheme(saved);
+    }
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => setTheme(btn.dataset.setTheme));
+    });
+  </script>
+</body>
+</html>
