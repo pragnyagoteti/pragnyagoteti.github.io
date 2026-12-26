@@ -79,9 +79,36 @@
     }
 
     .container {
-      max-width: 760px;
+      max-width: 780px;
       margin: 0 auto;
-      padding: 2.5rem 1.5rem 5rem;
+      padding: 2rem 1.5rem 5rem;
+    }
+
+    /* ---------- Scroll Fade-In / Fade-Out ---------- */
+    .fade-item {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    .fade-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .fade-item.is-above {
+      opacity: 0;
+      transform: translateY(-18px);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .fade-item {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
     }
 
     /* ---------- Satisfying Word Hover ---------- */
@@ -104,27 +131,70 @@
       cursor: pointer;
     }
 
-    /* ---------- Top Bar & Theme Switcher ---------- */
+    /* ---------- Top Header Bar ---------- */
     header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(10px);
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      border-bottom: 1px solid var(--border);
+      margin: 0 -1.5rem 4rem;
+      padding: 0.9rem 1.5rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 1rem;
-      margin-bottom: 4.5rem;
+      gap: 0.85rem;
+      transition: background-color 0.35s ease, border-color 0.35s ease;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
     }
 
     .brand {
       font-family: "JetBrains Mono", monospace;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       color: var(--muted);
       text-decoration: none;
+    }
+
+    nav {
+      display: inline-flex;
+      gap: 0.35rem;
+    }
+
+    .nav-link {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.76rem;
+      padding: 0.32rem 0.7rem;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--text);
+      background: var(--pill-bg);
+    }
+
+    .nav-link.active {
+      color: var(--text);
+      background: var(--surface);
+      border-color: var(--border);
     }
 
     .theme-switcher {
       display: inline-flex;
       background: var(--pill-bg);
-      padding: 4px;
+      padding: 3px;
       border-radius: 999px;
       border: 1px solid var(--border);
       gap: 2px;
@@ -136,14 +206,14 @@
       border: none;
       color: var(--muted);
       font-family: "JetBrains Mono", monospace;
-      font-size: 0.72rem;
-      padding: 0.32rem 0.72rem;
+      font-size: 0.7rem;
+      padding: 0.28rem 0.65rem;
       border-radius: 999px;
       cursor: pointer;
       transition: all 0.22s ease;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
 
     .theme-btn:hover {
@@ -157,38 +227,36 @@
     }
 
     .swatch {
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       display: inline-block;
     }
 
+    /* ---------- Page Views ---------- */
+    .page-view {
+      display: none;
+      animation: pageIn 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .page-view.active {
+      display: block;
+    }
+
+    @keyframes pageIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
     /* ---------- Hero ---------- */
     .hero {
-      margin-bottom: 4rem;
-    }
-
-    .status-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.75rem;
-      color: var(--muted);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 0.3rem 0.8rem;
-      border-radius: 999px;
-      margin-bottom: 1.5rem;
-      transition: background-color 0.35s ease, border-color 0.35s ease;
-    }
-
-    .status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 8px var(--glow);
+      margin-bottom: 3.75rem;
     }
 
     h1 {
@@ -245,28 +313,27 @@
 
     /* ---------- Sections ---------- */
     section {
-      margin-bottom: 3.75rem;
+      margin-bottom: 3.5rem;
     }
 
-    .section-label {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      margin-bottom: 1.1rem;
-      padding-bottom: 0.5rem;
+    .section-heading {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 1.9rem;
+      font-weight: 400;
+      margin-bottom: 1rem;
+      padding-bottom: 0.45rem;
       border-bottom: 1px solid var(--border);
       transition: border-color 0.35s ease;
     }
 
-    .abstract-text {
+    .bio-text {
       color: var(--text);
       max-width: 65ch;
     }
 
-    .abstract-text p + p {
+    .bio-text p + p {
       margin-top: 0.9rem;
+      min-height: 1.4em;
     }
 
     /* ---------- Project / Experience Cards ---------- */
@@ -283,10 +350,11 @@
       transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
         border-color 0.25s ease,
         box-shadow 0.25s ease,
-        background-color 0.35s ease;
+        background-color 0.35s ease,
+        opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .card:hover {
+    .card.fade-item.is-visible:hover {
       transform: translateY(-2px);
       border-color: var(--accent);
       box-shadow: 0 10px 26px var(--glow);
@@ -335,12 +403,12 @@
       transition: background-color 0.35s ease;
     }
 
-    /* ---------- Known Limitations (Subtle Humor) ---------- */
+    /* ---------- Footnotes / Notes ---------- */
     .log-list {
       list-style: none;
       display: grid;
-      gap: 0.55rem;
-      font-size: 0.9rem;
+      gap: 0.6rem;
+      font-size: 0.92rem;
       color: var(--muted);
     }
 
@@ -369,7 +437,14 @@
 <body>
   <div class="container">
     <header>
-      <a href="#" class="brand hw">pragnyagoteti.github.io</a>
+      <div class="header-left">
+        <a href="#overview" class="brand hw" data-nav="overview">pragnyagoteti.github.io</a>
+        <nav aria-label="Primary">
+          <button class="nav-link active" data-nav="overview" type="button">Overview</button>
+          <button class="nav-link" data-nav="work" type="button">Work</button>
+          <button class="nav-link" data-nav="notes" type="button">Notes</button>
+        </nav>
+      </div>
 
       <div class="theme-switcher" role="group" aria-label="Color scheme switcher">
         <button class="theme-btn active" data-set-theme="linen" type="button">
@@ -388,110 +463,102 @@
     </header>
 
     <main>
-      <!-- HERO -->
-      <section class="hero">
-        <div class="status-badge">
-          <span class="status-dot"></span>
-          <span>Status: building, learning, occasionally over-optimizing</span>
-        </div>
+      <!-- OVERVIEW PAGE -->
+      <div id="view-overview" class="page-view active">
+        <section class="hero fade-item">
+          <h1>
+            <span class="hw">Pragnya</span> <span class="hw">Goteti</span>
+          </h1>
 
-        <h1>
-          <span class="hw">Pragnya</span> <span class="hw">Goteti</span>
-        </h1>
-
-        <p class="subtitle">
-          Student, <span class="hw">builder</span>, and <span class="hw">researcher</span> interested in
-          [your field / focus area]. Currently looking for opportunities where I can turn
-          ambiguous problems into things that <span class="hw">actually work</span>.
-        </p>
-
-        <div class="links">
-          <a href="mailto:you@example.com" class="btn primary">Email</a>
-          <a href="https://github.com/pragnyagoteti" class="btn" target="_blank" rel="noopener">GitHub</a>
-          <a href="#" class="btn" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="#" class="btn" target="_blank" rel="noopener">Resume</a>
-        </div>
-      </section>
-
-      <!-- ABSTRACT / ABOUT -->
-      <section>
-        <div class="section-label">01 / Abstract</div>
-        <div class="abstract-text">
-          <p>
-            I'm a [Year] studying <span class="hw">[Your Major]</span> at [Your School]. I like
-            projects that sit at the intersection of <span class="hw">[Topic A]</span> and
-            <span class="hw">[Topic B]</span>, and I care deeply about clarity—both in code and in
-            how ideas are communicated.
+          <p class="subtitle">
+            First-year student studying <span class="hw">computer science</span> and
+            <span class="hw">math</span> at <span class="hw">Cornell University</span>.
           </p>
-          <p>
-            Outside of classes and deadlines, you'll usually find me working on club initiatives,
-            reading something slightly too niche, or insisting that renaming one variable will fix
-            the entire project.
-          </p>
-        </div>
-      </section>
 
-      <!-- EXPERIENCE / RESEARCH / PROJECTS -->
-      <section>
-        <div class="section-label">02 / Selected Work</div>
-        <div class="grid">
-          <article class="card">
-            <div class="card-top">
-              <div class="card-title"><span class="hw">Project or Research Title</span></div>
-              <div class="card-meta">2026</div>
-            </div>
-            <p class="card-desc">
-              One-sentence summary of what you built or studied, the method you used, and the
-              concrete result or takeaway.
+          <div class="links">
+            <a href="mailto:you@example.com" class="btn primary">Email</a>
+            <a href="https://github.com/pragnyagoteti" class="btn" target="_blank" rel="noopener">GitHub</a>
+            <a href="#" class="btn" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="#" class="btn" target="_blank" rel="noopener">Resume</a>
+          </div>
+        </section>
+
+        <section class="fade-item">
+          <h2 class="section-heading"><span class="hw">About</span></h2>
+          <div class="bio-text">
+            <p>
+              I'm a first-year student studying computer science and math at Cornell University,
+              drawn to work at the intersection of <span class="hw">systems</span> and
+              <span class="hw">applied ML</span>.
             </p>
-            <div class="card-tags">
-              <span class="tag">Python</span>
-              <span class="tag">Research</span>
-              <span class="tag">GitHub</span>
-            </div>
-          </article>
+            <p></p>
+          </div>
+        </section>
+      </div>
 
-          <article class="card">
-            <div class="card-top">
-              <div class="card-title"><span class="hw">Club Leadership / Initiative</span></div>
-              <div class="card-meta">2025 – Present</div>
-            </div>
-            <p class="card-desc">
-              Briefly describe your role, who you collaborated with, and one measurable impact
-              (members, events, or deliverables shipped).
-            </p>
-            <div class="card-tags">
-              <span class="tag">Leadership</span>
-              <span class="tag">Operations</span>
-            </div>
-          </article>
+      <!-- WORK PAGE -->
+      <div id="view-work" class="page-view">
+        <section>
+          <h2 class="section-heading fade-item"><span class="hw">Selected Work</span></h2>
+          <div class="grid">
+            <article class="card fade-item">
+              <div class="card-top">
+                <div class="card-title"><span class="hw">Project or Research Title</span></div>
+                <div class="card-meta">2026</div>
+              </div>
+              <p class="card-desc">
+                One-sentence summary of what you built or studied, the method you used, and the
+                concrete result or takeaway.
+              </p>
+              <div class="card-tags">
+                <span class="tag">Python</span>
+                <span class="tag">Systems</span>
+                <span class="tag">GitHub</span>
+              </div>
+            </article>
 
-          <article class="card">
-            <div class="card-top">
-              <div class="card-title"><span class="hw">Another Project You're Proud Of</span></div>
-              <div class="card-meta">2025</div>
-            </div>
-            <p class="card-desc">
-              Short description of the problem, your approach, and why it matters. Keep it scannable
-              so a recruiter gets the point in 5 seconds.
-            </p>
-            <div class="card-tags">
-              <span class="tag">Web</span>
-              <span class="tag">Design</span>
-            </div>
-          </article>
-        </div>
-      </section>
+            <article class="card fade-item">
+              <div class="card-top">
+                <div class="card-title"><span class="hw">Club Leadership / Initiative</span></div>
+                <div class="card-meta">2025 – Present</div>
+              </div>
+              <p class="card-desc">
+                Briefly describe your role, who you collaborated with, and one measurable impact.
+              </p>
+              <div class="card-tags">
+                <span class="tag">Leadership</span>
+                <span class="tag">Operations</span>
+              </div>
+            </article>
 
-      <!-- SUBTLE HUMOR / FOOTNOTES -->
-      <section>
-        <div class="section-label">03 / Known Limitations</div>
-        <ul class="log-list">
-          <li><code>v1.0</code> Still working on reading the documentation before debugging.</li>
-          <li><code>note</code> Peer reviews available upon request (my mom rates me 5/5 stars).</li>
-          <li><code>todo</code> Replace placeholder text once I stop tweaking the color palettes.</li>
-        </ul>
-      </section>
+            <article class="card fade-item">
+              <div class="card-top">
+                <div class="card-title"><span class="hw">Applied ML Experiment</span></div>
+                <div class="card-meta">2026</div>
+              </div>
+              <p class="card-desc">
+                Short description of the problem, your approach, and why it matters.
+              </p>
+              <div class="card-tags">
+                <span class="tag">ML</span>
+                <span class="tag">Math</span>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+
+      <!-- NOTES PAGE -->
+      <div id="view-notes" class="page-view">
+        <section class="fade-item">
+          <h2 class="section-heading"><span class="hw">Footnotes</span></h2>
+          <ul class="log-list">
+            <li><code>v1.0</code> Still working on reading the documentation before debugging.</li>
+            <li><code>note</code> Peer reviews available upon request (my mom rates me 5/5 stars).</li>
+            <li><code>todo</code> Fill in the second paragraph once the palette tinkering stops.</li>
+          </ul>
+        </section>
+      </div>
     </main>
 
     <footer>
@@ -501,25 +568,93 @@
   </div>
 
   <script>
+    // Theme switcher
     const root = document.documentElement;
-    const buttons = document.querySelectorAll(".theme-btn");
+    const themeButtons = document.querySelectorAll(".theme-btn");
 
     function setTheme(theme) {
       root.setAttribute("data-theme", theme);
       localStorage.setItem("pg-theme", theme);
-      buttons.forEach((btn) => {
+      themeButtons.forEach((btn) => {
         btn.classList.toggle("active", btn.dataset.setTheme === theme);
       });
     }
 
-    const saved = localStorage.getItem("pg-theme");
-    if (saved && ["linen", "sunset", "ink", "matcha"].includes(saved)) {
-      setTheme(saved);
+    const savedTheme = localStorage.getItem("pg-theme");
+    if (savedTheme && ["linen", "sunset", "ink", "matcha"].includes(savedTheme)) {
+      setTheme(savedTheme);
     }
 
-    buttons.forEach((btn) => {
+    themeButtons.forEach((btn) => {
       btn.addEventListener("click", () => setTheme(btn.dataset.setTheme));
     });
+
+    // Header "page" navigation
+    const navTriggers = document.querySelectorAll("[data-nav]");
+    const navButtons = document.querySelectorAll(".nav-link");
+    const views = {
+      overview: document.getElementById("view-overview"),
+      work: document.getElementById("view-work"),
+      notes: document.getElementById("view-notes"),
+    };
+
+    function setView(viewName, updateHash = true) {
+      const target = views[viewName] ? viewName : "overview";
+      Object.entries(views).forEach(([key, el]) => {
+        el.classList.toggle("active", key === target);
+      });
+      navButtons.forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.nav === target);
+      });
+      if (updateHash) {
+        history.replaceState(null, "", `#${target}`);
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      refreshFadeItems();
+    }
+
+    navTriggers.forEach((el) => {
+      el.addEventListener("click", (e) => {
+        e.preventDefault();
+        setView(el.dataset.nav);
+      });
+    });
+
+    // Scroll fade-in / fade-out
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const el = entry.target;
+          if (entry.isIntersecting) {
+            el.classList.add("is-visible");
+            el.classList.remove("is-above");
+          } else {
+            el.classList.remove("is-visible");
+            const pastTop = entry.boundingClientRect.top < 0;
+            el.classList.toggle("is-above", pastTop);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+    );
+
+    function refreshFadeItems() {
+      document.querySelectorAll(".fade-item").forEach((el) => {
+        observer.unobserve(el);
+        el.classList.remove("is-visible", "is-above");
+        const inActiveView = el.closest(".page-view")?.classList.contains("active");
+        if (inActiveView) {
+          observer.observe(el);
+          const rect = el.getBoundingClientRect();
+          if (rect.top < window.innerHeight * 0.92 && rect.bottom > 0) {
+            requestAnimationFrame(() => el.classList.add("is-visible"));
+          }
+        }
+      });
+    }
+
+    const initialHash = window.location.hash.replace("#", "");
+    setView(initialHash || "overview", false);
   </script>
 </body>
 </html>
