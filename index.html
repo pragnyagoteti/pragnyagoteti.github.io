@@ -249,12 +249,17 @@
       border: 1px solid transparent;
       color: var(--muted);
       font-family: var(--font-mono);
-      font-size: 0.8rem;
-      padding: 0.32rem 0.7rem;
+      font-size: 0.95rem;
+      padding: 0.38rem 0.8rem;
       border-radius: 7px;
       cursor: pointer;
       transition: all 0.2s ease;
     }
+
+    [data-theme="linen"] .nav-link,
+[data-theme="linen"] .brand {
+  font-size: 1.25rem;
+}
 
     .nav-link:hover {
       color: var(--text);
@@ -475,18 +480,26 @@
     /* ---------- Footnotes / Notes ---------- */
     .log-list {
       list-style: none;
-      display: grid;
-      gap: 0.7rem;
-      font-size: 0.92rem;
-      color: var(--muted);
+  display: grid;
+  gap: 0.95rem;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--text);
+  max-width: 65ch;
     }
 
     .log-list code {
       font-family: var(--font-mono);
-      font-size: 0.8rem;
-      color: var(--accent);
-      margin-right: 0.5rem;
+  font-size: 0.85em;
+  color: var(--accent);
+  margin-right: 0.5rem;
     }
+
+    [data-theme="linen"] .log-list {
+  font-size: 1.38rem;
+  line-height: 1.5;
+}
 
     /* ---------- Footer ---------- */
     footer {
